@@ -1,0 +1,83 @@
+# Resources by day
+
+† = standard homepage, not re-verified. If a link 404s, search the title.
+
+## Setup (before Day 1)
+
+- Node.js (LTS): https://nodejs.org †
+- Git: https://git-scm.com †
+- Google AI Studio (chat + API key): https://aistudio.google.com †
+- Gemini API docs home: https://ai.google.dev/gemini-api/docs
+- Gemini quickstart (copy model name + JS code here): https://ai.google.dev/gemini-api/docs/quickstart
+
+## Week 1
+
+- **Day 1:** YouTube, Andrej Karpathy, "Intro to Large Language Models" (1 h, Nov 2023). Search the title on his channel. AI Studio: https://aistudio.google.com †
+- **Day 2:**
+    - Gemini tokens: https://ai.google.dev/gemini-api/docs/tokens
+    - OpenAI tokenizer (for illustration; Gemini counts differently): https://platform.openai.com/tokenizer
+    - What are tokens: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how
+    - LLM settings (temperature): https://www.promptingguide.ai/introduction/settings
+    - Factuality / hallucinations: https://www.promptingguide.ai/risks/factuality
+- **Day 3:**
+    - Anthropic tutorial (read ch. 1-4): https://github.com/anthropics/prompt-eng-interactive-tutorial
+    - Prompting Guide: https://www.promptingguide.ai/
+- **Day 4:**
+    - DeepLearning.AI course: https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/
+    - Course player: https://learn.deeplearning.ai/courses/chatgpt-prompt-eng
+    - Gemini docs (structured output): https://ai.google.dev/gemini-api/docs
+- **Day 5:**
+    - async/await: https://javascript.info/async-await
+    - fetch: https://javascript.info/fetch
+    - MDN promises: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises
+    - Gemini quickstart: https://ai.google.dev/gemini-api/docs/quickstart
+- **Day 6 (Project 1):** Gemini quickstart (link above)
+- **Day 7:** review, no links
+
+## Week 2
+
+- **Day 8:**
+    - Ollama: https://ollama.com †
+    - Ollama model library: https://ollama.com/library
+    - Gemini rate limits: https://ai.google.dev/gemini-api/docs/rate-limits
+    - Prompting Guide, Gemini: https://www.promptingguide.ai/models/gemini
+- **Day 9:**
+    - GitHub Copilot Free setup: https://docs.github.com/en/copilot/how-tos/manage-your-account/get-started-with-a-copilot-plan
+    - Continue.dev (alternative): https://continue.dev †
+- **Day 10:** multi-turn conversations are covered in the Gemini quickstart (link above)
+- **Day 11:** Evaluation prompts: https://www.promptingguide.ai/prompts/evaluation
+- **Day 12:** Function calling: https://ai.google.dev/gemini-api/docs/generate-content/function-calling
+- **Day 13 (Project 2):** OBS (screen recording for the demo): https://obsproject.com †
+- **Day 14:** review, no links
+
+## Week 3
+
+- **Day 15:**
+    - Gemini embeddings (has a JS cosine-similarity example): https://ai.google.dev/gemini-api/docs/embeddings
+    - Google ML Crash Course: https://developers.google.com/machine-learning/crash-course †
+- **Days 16-17:**
+    - Microsoft Generative AI for Beginners (repo): https://github.com/microsoft/generative-ai-for-beginners
+    - Same course, web version: https://microsoft.github.io/generative-ai-for-beginners/
+    - Embeddings docs (link above)
+- **Day 18:**
+    - Zod: https://zod.dev †
+    - Gemini rate limits (429 errors, retries): https://ai.google.dev/gemini-api/docs/rate-limits
+- **Day 19:**
+    - n8n: https://n8n.io †
+    - Express: https://expressjs.com †
+- **Day 20 (Project 3):**
+    - Deploy Express on Render: https://render.com/docs/deploy-node-express-app
+    - Vercel: https://vercel.com/docs †
+- **Day 21:** review, no links
+
+## Week 4
+
+- **Day 22:** OWASP Top 10 for LLM Applications: https://genai.owasp.org/llm-top-10/
+- **Day 23:** Building effective agents: https://www.anthropic.com/engineering/building-effective-agents
+- **Day 24:** AI for Everyone (audit for free): https://www.coursera.org/learn/ai-for-everyone
+- **Day 25:** Excalidraw: https://excalidraw.com †
+- **Day 26:** embeddings + Microsoft course links (above)
+- **Day 27:** review, no links
+- **Day 28:** your code
+- **Day 29:** Render docs (above)
+- **Day 30:** Loom: https://www.loom.com † / OBS: https://obsproject.com †
