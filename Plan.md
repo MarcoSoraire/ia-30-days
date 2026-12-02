@@ -9,7 +9,7 @@
 
 ## Semana 1: Fundamentos y primer proyecto publicado
 
-- [ ]  **Día 1 · Mapa de IA, ML y LLMs**
+- [X]  **Día 1 · Mapa de IA, ML y LLMs**
 A: Video de Karpathy "Intro to Large Language Models" (YouTube) y resumen de 10 líneas sin mirarlo.
 B: Prepara entorno (Node, Git, GitHub, API key de Google AI Studio) y haz 3 preguntas a un chatbot.
 - [ ]  **Día 2 · Tokens, contexto, temperatura, alucinaciones**
