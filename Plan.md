@@ -12,7 +12,7 @@
 - [X]  **Día 1 · Mapa de IA, ML y LLMs**
 A: Video de Karpathy "Intro to Large Language Models" (YouTube) y resumen de 10 líneas sin mirarlo.
 B: Prepara entorno (Node, Git, GitHub, API key de Google AI Studio) y haz 3 preguntas a un chatbot.
-- [ ]  **Día 2 · Tokens, contexto, temperatura, alucinaciones**
+- [x]  **Día 2 · Tokens, contexto, temperatura, alucinaciones**
 A: Lee la documentación de conceptos.
 B: Mismo prompt 5 veces con temperatura 0 y 1; cuenta tokens en español vs inglés (tokenizer de OpenAI). ↩ Corrige tu resumen del día 1.
 - [ ]  **Día 3 · Prompting básico (rol, contexto, formato, ejemplos)**
