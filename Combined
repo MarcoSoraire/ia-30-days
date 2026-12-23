@@ -1,0 +1,427 @@
+# Plan IA personalizado
+
+# Plan de 30 días: IA aplicada para desarrollador JS
+
+**Ritmo:** 3 h/día (2 bloques de 90 min: **A** = aprender, **B** = construir). Días de repaso: ~2 h.
+**Aparte:** ~1 h/día de búsqueda de empleo. **Descanso:** si lo necesitas, mueve las tareas un día; no saltes los repasos.
+**↩** = reutiliza un concepto de días anteriores.
+
+**†** = página principal no verificada. Las notas "Revisado" solo cubren lo que se comprobó el 22-12-2026.
+
+## Cómo trabajar cada día
+
+1. **Meta (2 min):** escribe la única cosa que vas a lograr.
+2. **Leer (15 min máximo):** solo lo necesario para esa meta.
+3. **Construir (25 min)**, pausa de 5, y otros 25.
+4. **Ver:** abre la página y comprueba el resultado.
+5. **Cerrar (3 min):** marca la casilla y anota el primer paso de mañana.
+
+Si un día se alarga, corta la función a la mitad y entrega esa mitad. Las ideas nuevas van a una lista "después".
+
+En los días de construcción, el bloque 🎵 es tu parte B: sustituye la tarea B original si no te alcanza para ambas.
+
+## Preparación (antes del Día 1)
+
+- Node.js (LTS): https://nodejs.org †
+- Git: https://git-scm.com †
+- Google AI Studio (chat + API key): https://aistudio.google.com †
+- Gemini API docs home: https://ai.google.dev/gemini-api/docs
+- Gemini quickstart (copy model name + JS code here): https://ai.google.dev/gemini-api/docs/quickstart
+**Nota:** los planes gratuitos de APIs y hosting cambian; verifica los límites vigentes.
+
+## Semana 1: Fundamentos y primer proyecto publicado
+
+### ✅ Día 1 · Mapa de IA, ML y LLMs
+
+  A: Video de Karpathy "Intro to Large Language Models" (YouTube) y resumen de 10 líneas sin mirarlo.
+
+  B: Prepara entorno (Node, Git, GitHub, API key de Google AI Studio) y haz 3 preguntas a un chatbot.
+
+  **Recursos:**
+  - YouTube, Andrej Karpathy, "Intro to Large Language Models" (1 h, Nov 2023). Search the title on his channel. AI Studio: https://aistudio.google.com †
+
+### ✅ Día 2 · Tokens, contexto, temperatura, alucinaciones
+
+  A: Lee la documentación de conceptos.
+
+  B: Mismo prompt 5 veces con temperatura 0 y 1; cuenta tokens en español vs inglés (tokenizer de OpenAI). ↩ Corrige tu resumen del día 1.
+
+  **Recursos:**
+  - Gemini tokens: https://ai.google.dev/gemini-api/docs/tokens
+  - OpenAI tokenizer (for illustration; Gemini counts differently): https://platform.openai.com/tokenizer
+  - What are tokens: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how
+  - LLM settings (temperature): https://www.promptingguide.ai/introduction/settings
+  - Factuality / hallucinations: https://www.promptingguide.ai/risks/factuality
+
+  > **Revisado 22-12-2026:** Ojo: los modelos Gemini recientes ignoran la temperatura. Para este ejercicio usa uno que aún la respete (probablemente 3.1 Flash-Lite; verifícalo).
+
+### ⬜ Día 3 · Prompting básico (rol, contexto, formato, ejemplos)
+
+  A: Capítulos 1-4 del Anthropic Prompt Engineering Tutorial (GitHub); promptingguide.ai.
+
+  B: 3 tareas de dev (explicar código, generar tests, revisar un PR) con prompt v1 y v2. ↩ Temperatura 0.
+
+  **🎵 En Radio Tango:** Página limpia: título, reproductor, 3 noticias. Prompt v1 y v2 para mejorar el diseño y revisar tu código
+
+  **Listo cuando:** Se ve bien en el celular
+
+  **Recursos:**
+  - Anthropic tutorial (read ch. 1-4): https://github.com/anthropics/prompt-eng-interactive-tutorial
+  - Prompting Guide: https://www.promptingguide.ai/
+
+  > **Revisado 22-12-2026:** Formato y ejemplos se ven más allá del capítulo 4: lee también esos capítulos. El tutorial usa Claude 3 Haiku (antiguo). Misma advertencia sobre temperatura que el Día 2.
+
+### ⬜ Día 4 · Few-shot, razonamiento paso a paso, salida JSON
+
+  A: Curso DeepLearning.AI "ChatGPT Prompt Engineering for Developers".
+
+  B: Prompt que extraiga datos de 10 textos a JSON y mide cuántos son válidos. ↩ Plantilla del día 3.
+
+  **🎵 En Radio Tango:** Las noticias pasan a `news.json`
+
+  **Listo cuando:** Cambias una noticia sin tocar el HTML
+
+  **Recursos:**
+  - DeepLearning.AI course: https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/
+  - Course player: https://learn.deeplearning.ai/courses/chatgpt-prompt-eng
+  - Gemini docs (structured output): https://ai.google.dev/gemini-api/docs
+
+  > **Revisado 22-12-2026:** El curso usa la API de OpenAI (de pago); puedes ver las lecciones y practicar los prompts en Gemini. El certificado requiere PRO.
+
+### ⬜ Día 5 · JS asíncrono y primera llamada a un LLM
+
+  A: javascript.info (Promises, async/await, Fetch).
+
+  B: Script en Node que llame a la API de Gemini con fetch. ↩ JSON del día 4.
+
+  **🎵 En Radio Tango:** `fetch` carga las noticias; primera llamada a Gemini desde Node
+
+  **Listo cuando:** La página lee el JSON
+
+  **Recursos:**
+  - async/await: https://javascript.info/async-await
+  - fetch: https://javascript.info/fetch
+  - MDN promises: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises
+  - Gemini quickstart: https://ai.google.dev/gemini-api/docs/quickstart
+
+### ⬜ Día 6 · Mini-proyecto 1: extractor de datos con IA
+
+  Herramienta de terminal que lea textos y devuelva JSON validado. README con qué hace, cómo correrlo y ejemplo. Publícalo. ↩ Días 2, 4, 5.
+
+  **🎵 En Radio Tango:** Script que convierte tu borrador de noticia en JSON validado; publica la página
+
+  **Listo cuando:** Hay un enlace para compartir
+
+  **Recursos:**
+  - Gemini quickstart (link above)
+
+### ⬜ Día 7 · Repaso espaciado
+
+  Autoevaluación sin apuntes y revisa solo lo que fallaste.
+
+  1. ¿Qué es un token y por qué importa para el costo? 2) ¿Qué cambia al subir la temperatura? 3) ¿Por qué alucina un LLM? 4) ¿3 elementos de un buen prompt? 5) ¿Cómo pides JSON confiable? 6) Explica `async/await` con tus palabras.
+
+  **🎵 En Radio Tango:** Explica cada archivo sin mirar apuntes
+
+  **Listo cuando:** Sabes qué hace cada uno
+
+  **Recursos:**
+  - review, no links
+
+## Semana 2: Herramientas y flujos de trabajo
+
+### ⬜ Día 8 · Modelos cerrados vs abiertos
+
+  A: Lee diferencias de costo, latencia y privacidad.
+
+  B: Instala un modelo pequeño con Ollama y compara 3 modelos con tus prompts de los días 3-4. ↩ Días 3 y 4.
+
+  **🎵 En Radio Tango:** Compara 3 modelos con tu prompt de noticias
+
+  **Listo cuando:** Eliges uno y anotas por qué
+
+  **Recursos:**
+  - Ollama: https://ollama.com †
+  - Ollama model library: https://ollama.com/library
+  - Gemini rate limits: https://ai.google.dev/gemini-api/docs/rate-limits
+  - Prompting Guide, Gemini: https://www.promptingguide.ai/models/gemini
+
+### ⬜ Día 9 · Asistentes de código con IA
+
+  Refactoriza y genera tests del proyecto 1 con Copilot Free o Continue.dev. Anota sus errores y corrígelos tú. ↩ Proyecto 1.
+
+  **🎵 En Radio Tango:** Instala AzuraCast en la PC; el asistente ayuda con errores
+
+  **Listo cuando:** Suena una canción en tu red local
+
+  **Recursos:**
+  - GitHub Copilot Free setup: https://docs.github.com/en/copilot/how-tos/manage-your-account/get-started-with-a-copilot-plan
+  - Continue.dev (alternative): https://continue.dev †
+
+  > **Revisado 22-12-2026:** Copilot Free sigue disponible, con límites; el cobro pasó a ser por uso en junio 2026.
+
+### ⬜ Día 10 · Conversaciones: system/user/assistant y memoria
+
+  Convierte tu script en un chat de terminal con historial. ↩ Días 2 y 5.
+
+  **🎵 En Radio Tango:** Chat de terminal sobre tu lista de canciones
+
+  **Listo cuando:** Recuerda tu pregunta anterior
+
+  **Recursos:**
+  - multi-turn conversations are covered in the Gemini quickstart (link above)
+
+### ⬜ Día 11 · Evaluar salidas de un LLM
+
+  10 casos de prueba para tu prompt del día 4 y script con % de aciertos. Mejora el prompt y vuelve a medir. ↩ Día 4.
+
+  **🎵 En Radio Tango:** 10 casos para el prompt de noticias
+
+  **Listo cuando:** Tienes un % de aciertos
+
+  **Recursos:**
+  - Evaluation prompts: https://www.promptingguide.ai/prompts/evaluation
+
+### ⬜ Día 12 · Function calling / tool use
+
+  Dale al modelo 2 funciones JS y haz que decida cuándo llamarlas. ↩ Días 4 y 10.
+
+  **🎵 En Radio Tango:** Funciones "canción actual" y "buscar canción"
+
+  **Listo cuando:** El modelo llama la correcta
+
+  **Recursos:**
+  - Function calling: https://ai.google.dev/gemini-api/docs/generate-content/function-calling
+
+  > **Revisado 22-12-2026:** El enlace es de la API generateContent, hoy considerada "legacy". Para proyectos nuevos Google recomienda la Interactions API (afecta también Días 5, 6 y 10).
+
+### ⬜ Día 13 · Mini-proyecto 2: asistente con herramientas y evaluación
+
+  Une chat, herramientas y pruebas. Publícalo con README y GIF de demo. ↩ Días 10, 11, 12.
+
+  **🎵 En Radio Tango:** Asistente de la radio con esas funciones
+
+  **Listo cuando:** GIF de demo
+
+  **Recursos:**
+  - OBS (screen recording for the demo): https://obsproject.com †
+
+### ⬜ Día 14 · Repaso espaciado
+
+  1. ¿Cómo eliges entre un modelo cerrado y uno local? 2) ¿Por qué el modelo "olvida" en conversaciones largas? 3) ¿Cómo mides si un prompt mejoró? 4) ¿Cómo funciona tool use paso a paso? 5) Repaso: ¿qué es la temperatura? 6) Repaso: ¿cómo fuerzas JSON? Más 3 preguntas aleatorias de la semana 1.
+
+  **🎵 En Radio Tango:** Conecta la página al stream e historial
+
+  **Listo cuando:** Muestra la canción actual
+
+  **Recursos:**
+  - review, no links
+
+## Semana 3: Automatización, construcción y despliegue
+
+### ⬜ Día 15 · Embeddings y búsqueda semántica
+
+  Embeddings de 10 frases, similitud coseno en JS y búsqueda de la más parecida a una consulta. ↩ Día 2.
+
+  **🎵 En Radio Tango (bloque de los días 15-17):** Buscador sobre fichas de tus tangos
+
+  **Listo cuando:** "Un tango sobre Buenos Aires" da resultados
+
+  **Recursos:**
+  - Gemini embeddings (has a JS cosine-similarity example): https://ai.google.dev/gemini-api/docs/embeddings
+  - Google ML Crash Course: https://developers.google.com/machine-learning/crash-course †
+
+### ⬜ Día 16 · RAG: arquitectura y chunking
+
+  A: Teoría (Microsoft "Generative AI for Beginners", GitHub).
+
+  B: Chunks con 2 tamaños distintos y compara qué recupera cada uno. ↩ Día 15.
+
+  **🎵 En Radio Tango (bloque de los días 15-17):** Buscador sobre fichas de tus tangos
+
+  **Listo cuando:** "Un tango sobre Buenos Aires" da resultados
+
+  **Recursos:**
+  - Microsoft Generative AI for Beginners (repo): https://github.com/microsoft/generative-ai-for-beginners
+  - Same course, web version: https://microsoft.github.io/generative-ai-for-beginners/
+  - Embeddings docs (link above)
+
+### ⬜ Día 17 · Construir un RAG simple
+
+  Responde preguntas sobre un README o manual con embeddings en memoria. ↩ Días 10, 15, 16.
+
+  **🎵 En Radio Tango (bloque de los días 15-17):** Buscador sobre fichas de tus tangos
+
+  **Listo cuando:** "Un tango sobre Buenos Aires" da resultados
+
+  **Recursos:**
+  - Microsoft Generative AI for Beginners (repo): https://github.com/microsoft/generative-ai-for-beginners
+  - Same course, web version: https://microsoft.github.io/generative-ai-for-beginners/
+  - Embeddings docs (link above)
+
+### ⬜ Día 18 · Robustez: validación, errores, reintentos, costos
+
+  Zod, reintentos y manejo de errores en el RAG; calcula costo por consulta. ↩ Días 2 y 4.
+
+  **🎵 En Radio Tango:** Manejo de stream caído y respuestas inválidas
+
+  **Listo cuando:** La página avisa sin romperse
+
+  **Recursos:**
+  - Zod: https://zod.dev †
+  - Gemini rate limits (429 errors, retries): https://ai.google.dev/gemini-api/docs/rate-limits
+
+### ⬜ Día 19 · Automatización low-code y backend
+
+  A: Flujo en n8n que resuma un feed RSS con tu prompt del día 4.
+
+  B: Expón tu RAG como endpoint con Express. ↩ Días 4 y 17.
+
+  **🎵 En Radio Tango:** Endpoint Express para el buscador (n8n es opcional)
+
+  **Listo cuando:** Responde desde la página
+
+  **Recursos:**
+  - n8n: https://n8n.io †
+  - Express: https://expressjs.com †
+
+### ⬜ Día 20 · Mini-proyecto 3: RAG web desplegado
+
+  Página simple que consuma tu endpoint, API key en variable de entorno, despliegue gratis (Render o Vercel) y README. ↩ Días 11, 17, 18, 19.
+
+  **🎵 En Radio Tango:** Pon en línea página, radio y buscador
+
+  **Listo cuando:** Un amigo la abre y escucha
+
+  **Recursos:**
+  - Deploy Express on Render: https://render.com/docs/deploy-node-express-app
+  - Vercel: https://vercel.com/docs †
+
+### ⬜ Día 21 · Repaso espaciado
+
+  1. ¿Qué es un embedding y cómo se comparan dos? 2) ¿Qué problema resuelve RAG que un prompt solo no? 3) ¿Por qué importa el tamaño del chunk? 4) ¿Qué haces si el modelo devuelve JSON inválido? 5) Repaso: ¿cómo evaluarías tu RAG? 6) Repaso: ¿qué es tool use? Mezcla semanas 1 y 2.
+
+  **🎵 En Radio Tango:** Prueba todo desde el celular con datos
+
+  **Listo cuando:** Lista de fallos
+
+  **Recursos:**
+  - review, no links
+
+## Semana 4: Liderazgo y proyecto final
+
+### ⬜ Día 22 · Seguridad: prompt injection, privacidad, sesgos
+
+  Ataca tu app del día 20, documenta qué pasó y aplica una mitigación (OWASP Top 10 for LLM Applications). ↩ Día 20.
+
+  **🎵 En Radio Tango:** Ataca tu buscador y protege claves y panel
+
+  **Listo cuando:** Fallos corregidos o anotados
+
+  **Recursos:**
+  - OWASP Top 10 for LLM Applications: https://genai.owasp.org/llm-top-10/
+
+  > **Revisado 22-12-2026:** Existe la edición 2026 (4 de agosto): https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+
+### ⬜ Día 23 · Agentes: cuándo usarlos y cuándo no
+
+  Convierte tu asistente del día 12 en un bucle con 2 herramientas y límite de pasos (Anthropic, "Building effective agents"). ↩ Días 12, 18.
+
+  **🎵 En Radio Tango (bloque de los días 23-24):** Decide si necesitas un agente; 1 página de costos y métricas
+
+  **Listo cuando:** Decisión escrita
+
+  **Recursos:**
+  - Building effective agents: https://www.anthropic.com/engineering/building-effective-agents
+
+### ⬜ Día 24 · Liderar equipos: casos de uso, build vs buy, ROI, métricas
+
+  One-pager de un caso de uso real: objetivo, métricas, riesgos, costo (Andrew Ng, "AI for Everyone", auditar gratis). ↩ Días 11, 18, 22.
+
+  **🎵 En Radio Tango (bloque de los días 23-24):** Decide si necesitas un agente; 1 página de costos y métricas
+
+  **Listo cuando:** Decisión escrita
+
+  **Recursos:**
+  - AI for Everyone (audit for free): https://www.coursera.org/learn/ai-for-everyone
+
+### ⬜ Día 25 · Definir y diseñar el proyecto final
+
+  Especificación de 1 página (problema, usuario, alcance mínimo, criterios de éxito) y diagrama en Excalidraw.
+
+  **🎵 En Radio Tango (bloque de los días 25-27):** Elige lo que falta y dibuja la arquitectura
+
+  **Listo cuando:** Alcance cerrado
+
+  **Recursos:**
+  - Excalidraw: https://excalidraw.com †
+
+### ⬜ Día 26 · Prototipo base
+
+  Esqueleto funcional de extremo a extremo, sin pulir. ↩ Días 17, 23.
+
+  **🎵 En Radio Tango (bloque de los días 25-27):** Elige lo que falta y dibuja la arquitectura
+
+  **Listo cuando:** Alcance cerrado
+
+  **Recursos:**
+  - embeddings + Microsoft course links (above)
+
+### ⬜ Día 27 · Repaso espaciado general
+
+  1. Explica RAG a alguien no técnico. 2) ¿Cuándo NO usarías un agente? 3) ¿3 riesgos antes de lanzar una función con IA? 4) ¿Cómo justificarías el costo ante un jefe? 5) ¿Qué te falta para dominar tool use? Anota qué reforzar en los próximos 90 días.
+
+  **🎵 En Radio Tango (bloque de los días 25-27):** Elige lo que falta y dibuja la arquitectura
+
+  **Listo cuando:** Alcance cerrado
+
+  **Recursos:**
+  - review, no links
+
+### ⬜ Día 28 · Proyecto final: construir
+
+  Implementa el núcleo funcional.
+
+  **🎵 En Radio Tango (bloque de los días 28-30):** Pulir, probar y grabar demo de 2 minutos
+
+  **Listo cuando:** Publicada
+
+  **Recursos:**
+  - your code
+
+### ⬜ Día 29 · Proyecto final: calidad y despliegue
+
+  Pruebas con % de aciertos, validación, manejo de errores, defensa contra injection y despliegue. ↩ Días 11, 18, 20, 22.
+
+  **🎵 En Radio Tango (bloque de los días 28-30):** Pulir, probar y grabar demo de 2 minutos
+
+  **Listo cuando:** Publicada
+
+  **Recursos:**
+  - Render docs (above)
+
+### ⬜ Día 30 · Proyecto final: entrega
+
+  README pulido, demo de 2 min en video (Loom u OBS), post en LinkedIn y plan de 90 días.
+
+  **🎵 En Radio Tango (bloque de los días 28-30):** Pulir, probar y grabar demo de 2 minutos
+
+  **Listo cuando:** Publicada
+
+  **Recursos:**
+  - Loom: https://www.loom.com † / OBS: https://obsproject.com †
+
+**Proyecto final:** Radio Tango: radio en línea con noticias propias y buscador de tangos con IA, con evaluación, defensas básicas y publicación.
+
+**Autoevaluación general (día 27):** (1) Explica RAG a alguien no técnico. (2) ¿Cuándo NO usarías un agente? (3) ¿Qué 3 riesgos revisarías antes de lanzar una función con IA? (4) ¿Cómo justificarías el costo de un proyecto de IA ante un jefe? (5) ¿Qué te falta para dominar tool use?
+
+### Búsqueda de empleo (~1 h/día, aparte del estudio)
+
+| Semana | Foco |
+| --- | --- |
+| 1 | Pulir perfil de GitHub y LinkedIn (README de perfil, titular "Desarrollador JS enfocado en IA aplicada"). |
+| 2 | Publicar tu primer post sobre el proyecto 1 o 2 y empezar a seguir empresas y reclutadores del sector. |
+| 3 | Aplicar a 5-10 ofertas junior o de IA aplicada y escribir a 3 personas con un mensaje corto mostrando tu proyecto. |
+| 4 | Ajustar CV con los 4 proyectos y publicar la demo final. Seguir aplicando y pedir feedback en comunidades de desarrolladores. |
+
+Con este plan, 25 de los 30 días son práctica directa de código o prompts. Los 4 días de repaso son práctica de recuperación y el día 24 es escritura aplicada.
